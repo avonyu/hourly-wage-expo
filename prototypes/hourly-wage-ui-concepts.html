@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>全成本时薪 App 界面方案</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17202a;
+        --muted: #667085;
+        --line: #d7dde6;
+        --paper: #f5f7fa;
+        --white: #ffffff;
+        --green: #2d9a6a;
+        --green-dark: #0f6d4a;
+        --red: #d65b4a;
+        --blue: #256fca;
+        --blue-soft: #dceaff;
+        --yellow: #ffbd4a;
+        --teal: #0e857e;
+        --shadow: 0 18px 42px rgba(21, 30, 43, 0.14);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(245, 247, 250, 0.98)),
+          radial-gradient(circle at 12% 4%, rgba(45, 154, 106, 0.12), transparent 30%),
+          radial-gradient(circle at 94% 10%, rgba(37, 111, 202, 0.13), transparent 28%);
+        color: var(--ink);
+      }
+
+      .page {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 40px 22px 52px;
+      }
+
+      .intro {
+        display: grid;
+        gap: 14px;
+        margin-bottom: 30px;
+      }
+
+      .intro h1 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 48px);
+        line-height: 1.06;
+        letter-spacing: 0;
+      }
+
+      .intro p {
+        max-width: 820px;
+        margin: 0;
+        color: #475467;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .notice {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #c8d7cc;
+        border-radius: 999px;
+        padding: 8px 13px;
+        background: #eef8f1;
+        color: #286044;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .concept {
+        padding: 28px 0 34px;
+        border-top: 1px solid var(--line);
+      }
+
+      .concept-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .concept-title h2 {
+        margin: 0 0 8px;
+        font-size: 25px;
+        letter-spacing: 0;
+      }
+
+      .concept-title p {
+        max-width: 780px;
+        margin: 0;
+        color: #5b6678;
+        line-height: 1.65;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+
+      .tag {
+        min-height: 30px;
+        border-radius: 999px;
+        padding: 7px 10px;
+        background: #fff;
+        border: 1px solid #d9e0ea;
+        color: #4a5568;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .phone-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(280px, 1fr));
+        gap: 22px;
+      }
+
+      .phone {
+        width: min(100%, 370px);
+        min-height: 752px;
+        margin: 0 auto;
+        border-radius: 34px;
+        border: 10px solid #111820;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .screen {
+        min-height: 732px;
+        padding: 18px 18px 20px;
+        position: relative;
+      }
+
+      .status {
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        color: rgba(23, 32, 42, 0.72);
+        font-weight: 800;
+      }
+
+      .signal {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .dot,
+      .pill-dot {
+        display: inline-block;
+        border-radius: 999px;
+        background: currentColor;
+      }
+
+      .dot {
+        width: 5px;
+        height: 5px;
+      }
+
+      .pill-dot {
+        width: 14px;
+        height: 7px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 0 12px;
+      }
+
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        background: #e9eef6;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+      }
+
+      .icon-btn {
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(23, 32, 42, 0.12);
+        border-radius: 14px;
+        background: #fff;
+        display: grid;
+        place-items: center;
+      }
+
+      .icon-btn::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        border: 2px solid currentColor;
+        border-radius: 4px;
+        display: block;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .headline {
+        margin: 5px 0 0;
+        font-size: 27px;
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+
+      .metric-card {
+        border: 1px solid rgba(23, 32, 42, 0.1);
+        border-radius: 8px;
+        background: #fff;
+        padding: 14px;
+      }
+
+      .metric-card strong {
+        display: block;
+        margin-top: 5px;
+        font-size: 24px;
+        letter-spacing: 0;
+      }
+
+      .metric-card span {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .timer-ring {
+        width: 248px;
+        height: 248px;
+        margin: 26px auto 18px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+
+      .timer-ring::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background:
+          conic-gradient(var(--green) 0 68%, #dfe7ee 68% 100%);
+        mask: radial-gradient(circle, transparent 57%, black 58%);
+      }
+
+      .timer-button {
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        border: 0;
+        color: #fff;
+        background: linear-gradient(145deg, var(--green), var(--green-dark));
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: 7px;
+        box-shadow: 0 20px 36px rgba(45, 154, 106, 0.34);
+      }
+
+      .timer-button strong {
+        font-size: 34px;
+        line-height: 1;
+      }
+
+      .timer-button span {
+        font-size: 14px;
+        font-weight: 900;
+      }
+
+      .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 14px 0;
+      }
+
+      .quick {
+        min-height: 54px;
+        border: 1px solid #dce3ec;
+        border-radius: 8px;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        gap: 2px;
+        padding: 8px 4px;
+        color: #334155;
+        font-size: 11px;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .quick i {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        background: var(--blue-soft);
+        display: block;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 9px;
+      }
+
+      .row-item {
+        min-height: 48px;
+        border: 1px solid #e3e8ef;
+        border-radius: 8px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #fff;
+      }
+
+      .row-item b {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 13px;
+      }
+
+      .row-item small {
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .row-item em {
+        color: #182230;
+        font-style: normal;
+        font-weight: 900;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: #edf1f5;
+        margin: 12px 0 16px;
+      }
+
+      .tabs span {
+        min-height: 34px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        color: #667085;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .tabs .active {
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 6px 18px rgba(21, 30, 43, 0.08);
+      }
+
+      .chart {
+        height: 178px;
+        border: 1px solid #e3e8ef;
+        border-radius: 8px;
+        background:
+          linear-gradient(180deg, transparent 24%, rgba(23, 32, 42, 0.06) 25%, transparent 26%),
+          linear-gradient(180deg, transparent 49%, rgba(23, 32, 42, 0.06) 50%, transparent 51%),
+          linear-gradient(180deg, transparent 74%, rgba(23, 32, 42, 0.06) 75%, transparent 76%),
+          #fff;
+        padding: 16px 12px 12px;
+        display: flex;
+        align-items: end;
+        gap: 8px;
+      }
+
+      .bar {
+        flex: 1;
+        min-width: 0;
+        border-radius: 6px 6px 2px 2px;
+        background: var(--blue);
+      }
+
+      .bar.green {
+        background: var(--green);
+      }
+
+      .bar.yellow {
+        background: var(--yellow);
+      }
+
+      .insight {
+        margin-top: 12px;
+        padding: 14px;
+        border-radius: 8px;
+        background: #f3f8f5;
+        color: #214e38;
+        border: 1px solid #d9eadf;
+      }
+
+      .insight strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .form-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .field {
+        border: 1px solid #e1e7ef;
+        border-radius: 8px;
+        background: #fff;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .field span {
+        color: #475467;
+        font-weight: 800;
+        font-size: 13px;
+      }
+
+      .field b {
+        font-size: 17px;
+      }
+
+      .bottom-nav {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 14px;
+        height: 58px;
+        border: 1px solid #dde4ec;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.92);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: center;
+        box-shadow: 0 14px 34px rgba(21, 30, 43, 0.12);
+        backdrop-filter: blur(14px);
+      }
+
+      .nav-item {
+        display: grid;
+        place-items: center;
+        gap: 4px;
+        font-size: 10px;
+        color: #667085;
+        font-weight: 800;
+      }
+
+      .nav-item i {
+        width: 18px;
+        height: 18px;
+        border: 2px solid currentColor;
+        border-radius: 5px;
+      }
+
+      .nav-item.active {
+        color: var(--green-dark);
+      }
+
+      .focus .screen {
+        background: #f6faf8;
+      }
+
+      .focus .hero-panel {
+        border-radius: 0 0 28px 28px;
+        margin: -18px -18px 0;
+        padding: 18px 18px 24px;
+        color: #fff;
+        background: linear-gradient(160deg, #0f6d4a, #1e9a70 58%, #64b67b);
+      }
+
+      .focus .status {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .focus .topbar {
+        padding-bottom: 18px;
+      }
+
+      .focus .icon-btn,
+      .focus .avatar {
+        border-color: rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+      }
+
+      .focus .eyebrow {
+        color: rgba(255, 255, 255, 0.76);
+      }
+
+      .focus .hourly {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        margin-top: 18px;
+      }
+
+      .focus .hourly b {
+        font-size: 54px;
+        line-height: 1;
+      }
+
+      .focus .hourly span {
+        font-size: 14px;
+        font-weight: 900;
+      }
+
+      .focus .timer-ring {
+        margin-top: -8px;
+      }
+
+      .focus .timer-ring::before {
+        background: conic-gradient(#fff 0 58%, rgba(255, 255, 255, 0.34) 58% 100%);
+      }
+
+      .focus .timer-button {
+        background: #fff;
+        color: var(--green-dark);
+        box-shadow: 0 16px 36px rgba(15, 109, 74, 0.3);
+      }
+
+      .focus .quick i {
+        background: #dff3ea;
+      }
+
+      .ledger .screen {
+        background: #fbfaf7;
+      }
+
+      .ledger .summary-strip {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 10px;
+        margin: 12px 0 16px;
+      }
+
+      .ledger .primary-block {
+        border-radius: 8px;
+        padding: 16px;
+        background: #17202a;
+        color: #fff;
+        min-height: 140px;
+        display: grid;
+        align-content: space-between;
+      }
+
+      .ledger .primary-block strong {
+        font-size: 40px;
+        line-height: 1;
+      }
+
+      .ledger .mini-stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      .ledger .timer-button {
+        background: linear-gradient(145deg, #17202a, #344054);
+        box-shadow: 0 18px 32px rgba(23, 32, 42, 0.24);
+      }
+
+      .ledger .timer-ring::before {
+        background: conic-gradient(var(--yellow) 0 46%, #e7e0d4 46% 100%);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .receipt {
+        border: 1px solid #e6ded2;
+        border-radius: 8px;
+        background: #fff;
+        padding: 14px;
+      }
+
+      .receipt h3 {
+        margin: 0 0 12px;
+        font-size: 15px;
+      }
+
+      .receipt-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px dashed #e7ded4;
+        font-size: 12px;
+        color: #5b6678;
+        font-weight: 800;
+      }
+
+      .receipt-line:last-child {
+        border-bottom: 0;
+      }
+
+      .calm .screen {
+        background: #f8fafc;
+      }
+
+      .calm .meter {
+        margin: 16px 0;
+        min-height: 172px;
+        border-radius: 8px;
+        padding: 18px;
+        color: #fff;
+        background:
+          linear-gradient(135deg, rgba(37, 111, 202, 0.92), rgba(14, 133, 126, 0.92)),
+          linear-gradient(90deg, #256fca, #0e857e);
+        display: grid;
+        align-content: space-between;
+      }
+
+      .calm .meter strong {
+        font-size: 50px;
+        line-height: 1;
+      }
+
+      .calm .meter span {
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .calm .timer-ring {
+        width: 224px;
+        height: 224px;
+        margin-top: 16px;
+      }
+
+      .calm .timer-button {
+        width: 166px;
+        height: 166px;
+        background: linear-gradient(145deg, var(--blue), var(--teal));
+        box-shadow: 0 18px 32px rgba(37, 111, 202, 0.26);
+      }
+
+      .calm .timer-ring::before {
+        background: conic-gradient(var(--blue) 0 72%, #dde7f2 72% 100%);
+      }
+
+      .calendar {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .day {
+        aspect-ratio: 1;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        color: #64748b;
+        font-weight: 900;
+      }
+
+      .day.hot {
+        background: #e8f4ff;
+        border-color: #bad7f8;
+        color: var(--blue);
+      }
+
+      .day.warn {
+        background: #fff3d7;
+        border-color: #ffd991;
+        color: #9a6400;
+      }
+
+      .segment {
+        display: grid;
+        gap: 9px;
+      }
+
+      .segment-item {
+        border-left: 4px solid var(--blue);
+        border-radius: 8px;
+        background: #fff;
+        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        border-top: 1px solid #e3e8ef;
+        border-right: 1px solid #e3e8ef;
+        border-bottom: 1px solid #e3e8ef;
+      }
+
+      .segment-item.green {
+        border-left-color: var(--green);
+      }
+
+      .segment-item.red {
+        border-left-color: var(--red);
+      }
+
+      .label {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 0 8px;
+        border-radius: 999px;
+        background: #eef2f7;
+        color: #4b5565;
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .spacer {
+        height: 74px;
+      }
+
+      @media (max-width: 960px) {
+        .phone-row {
+          grid-template-columns: 1fr;
+        }
+
+        .concept-head {
+          display: grid;
+          align-items: start;
+        }
+
+        .tag-row {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .page {
+          padding: 24px 12px 42px;
+        }
+
+        .phone {
+          border-width: 8px;
+          border-radius: 28px;
+        }
+
+        .screen {
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro">
+        <span class="notice">HTML 原型方案，仅用于确认方向</span>
+        <h1>全成本时薪计算器</h1>
+        <p>
+          三套界面都围绕同一个核心动作：用大按钮记录工作开始、结束与零散付出时间，再把到手收入、必要支出和全成本劳动时间汇总成每天、每月、每年的真实时薪。
+        </p>
+      </section>
+
+      <section class="concept">
+        <div class="concept-head">
+          <div class="concept-title">
+            <h2>方案 A：仪表盘优先</h2>
+            <p>适合每天高频打开。首页突出“现在是否在工作”和实时全成本时薪，碎片回复、通勤、应酬等入口围绕主按钮展开。</p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">高频计时</span>
+            <span class="tag">轻量录入</span>
+            <span class="tag">实时反馈</span>
+          </div>
+        </div>
+
+        <div class="phone-row">
+          <article class="phone focus">
+            <div class="screen">
+              <div class="hero-panel">
+                <div class="status">
+                  <span>20:03</span>
+                  <span class="signal"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="pill-dot"></i></span>
+                </div>
+                <div class="topbar">
+                  <div>
+                    <p class="eyebrow">今天</p>
+                    <h2 class="headline">正在工作</h2>
+                  </div>
+                  <button class="icon-btn" aria-label="设置"></button>
+                </div>
+                <div class="hourly">
+                  <b>34.1</b>
+                  <span>元 / 小时</span>
+                </div>
+              </div>
+
+              <div class="timer-ring">
+                <button class="timer-button">
+                  <strong>02:18</strong>
+                  <span>结束工作</span>
+                </button>
+              </div>
+
+              <div class="quick-grid">
+                <button class="quick"><i></i>通勤</button>
+                <button class="quick"><i></i>待命</button>
+                <button class="quick"><i></i>应酬</button>
+                <button class="quick"><i></i>准备</button>
+              </div>
+
+              <div class="two-col">
+                <div class="metric-card"><span>今日总时间</span><strong>16.0h</strong></div>
+                <div class="metric-card"><span>今日折算收入</span><strong>545</strong></div>
+              </div>
+
+              <div class="spacer"></div>
+              <nav class="bottom-nav">
+                <span class="nav-item active"><i></i>首页</span>
+                <span class="nav-item"><i></i>明细</span>
+                <span class="nav-item"><i></i>统计</span>
+                <span class="nav-item"><i></i>收入</span>
+              </nav>
+            </div>
+          </article>
+
+          <article class="phone">
+            <div class="screen">
+              <div class="status">
+                <span>20:03</span>
+                <span class="signal"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="pill-dot"></i></span>
+              </div>
+              <div class="topbar">
+                <div>
+                  <p class="eyebrow">统计</p>
+                  <h2 class="headline">全成本时薪</h2>
+                </div>
+                <span class="avatar">月</span>
+              </div>
+              <div class="tabs">
+                <span>日</span>
+                <span class="active">月</span>
+                <span>年</span>
+              </div>
+              <div class="two-col">
+                <div class="metric-card"><span>到手收入</span><strong>12000</strong></div>
+                <div class="metric-card"><span>总时间</span><strong>352h</strong></div>
+              </div>
+              <div class="chart" aria-label="月度时薪柱状图">
+                <i class="bar green" style="height: 48%"></i>
+                <i class="bar" style="height: 52%"></i>
+                <i class="bar yellow" style="height: 42%"></i>
+                <i class="bar" style="height: 61%"></i>
+                <i class="bar green" style="height: 74%"></i>
+                <i class="bar" style="height: 58%"></i>
+                <i class="bar yellow" style="height: 36%"></i>
+              </div>
+              <div class="insight">
+                <strong>本月均值 34 元 / 小时</strong>
+                通勤和待命占总时间 18%，应酬集中在周四。
+              </div>
+              <div class="timeline" style="margin-top: 12px">
+                <div class="row-item">
+                  <div><b>5 月 24 日</b><small>10:00-20:00，通勤 2h，待命 1h</small></div>
+                  <em>34.1</em>
+                </div>
+                <div class="row-item">
+                  <div><b>5 月 23 日</b><small>09:30-19:10，准备 0.5h</small></div>
+                  <em>38.8</em>
+                </div>
+              </div>
+              <div class="spacer"></div>
+              <nav class="bottom-nav">
+                <span class="nav-item"><i></i>首页</span>
+                <span class="nav-item"><i></i>明细</span>
+                <span class="nav-item active"><i></i>统计</span>
+                <span class="nav-item"><i></i>收入</span>
+              </nav>
+            </div>
+          </article>
+
+          <article class="phone">
+            <div class="screen">
+              <div class="status">
+                <span>20:03</span>
+                <span class="signal"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="pill-dot"></i></span>
+              </div>
+              <div class="topbar">
+                <div>
+                  <p class="eyebrow">收入模型</p>
+                  <h2 class="headline">5 月工资</h2>
+                </div>
+                <button class="icon-btn" aria-label="新增"></button>
+              </div>
+              <div class="form-list">
+                <div class="field"><span>税前工资</span><b>16000</b></div>
+                <div class="field"><span>补贴津贴</span><b>800</b></div>
+                <div class="field"><span>五险一金个人缴纳</span><b>-2800</b></div>
+                <div class="field"><span>个税</span><b>-900</b></div>
+                <div class="field"><span>必要支出</span><b>-1100</b></div>
+              </div>
+              <div class="insight">
+                <strong>到手收入 12000</strong>
+                直接工作支出已计入全成本时薪。
+              </div>
+              <div class="spacer"></div>
+              <nav class="bottom-nav">
+                <span class="nav-item"><i></i>首页</span>
+                <span class="nav-item"><i></i>明细</span>
+                <span class="nav-item"><i></i>统计</span>
+                <span class="nav-item active"><i></i>收入</span>
+              </nav>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="concept">
+        <div class="concept-head">
+          <div class="concept-title">
+            <h2>方案 B：账本优先</h2>
+            <p>适合更关注“钱从哪里来、时间花到哪里去”的用户。首页像工作成本账本，时间和收入拆解更清楚。</p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">成本拆解</span>
+            <span class="tag">收支清晰</span>
+            <span class="tag">适合复盘</span>
+          </div>
+        </div>
+
+        <div class="phone-row">
+          <article class="phone ledger">
+            <div class="screen">
+              <div class="status">
+                <span>20:03</span>
+                <span class="signal"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="pill-dot"></i></span>
+              </div>
+              <div class="topbar">
+                <div>
+                  <p class="eyebrow">5 月 24 日</p>
+                  <h2 class="headline">工作账本</h2>
+                </div>
+                <button class="icon-btn" aria-label="编辑"></button>
+              </div>
+              <div class="summary-strip">
+                <div class="primary-block">
+                  <span>今日时薪</span>
+                  <strong>34.1</strong>
+                  <small>元 / 小时</small>
+                </div>
+                <div class="mini-stack">
+                  <div class="metric-card"><span>到手</span><strong>545</strong></div>
+                  <div class="metric-card"><span>时间</span><strong>16h</strong></div>
+                </div>
+              </div>
+              <div class="timer-ring">
+                <button class="timer-button">
+                  <strong>10:42</strong>
+                  <span>开始工作</span>
+                </button>
+              </div>
+              <div class="receipt">
+                <h3>今日时间账</h3>
+                <div class="receipt-line"><span>法定/加班</span><b>10h</b></div>
+                <div class="receipt-line"><span>通勤往返</span><b>2h</b></div>
+                <div class="receipt-line"><span>待命回复</span><b>1h</b></div>
+                <div class="receipt-line"><span>应酬团建</span><b>2h</b></div>
+              </div>
+              <div class="spacer"></div>
+              <nav class="bottom-nav">
+                <span class="nav-item active"><i></i>账本</span>
+                <span class="nav-item"><i></i>时间</span>
+                <span class="nav-item"><i></i>统计</span>
+                <span class="nav-item"><i></i>我的</span>
+              </nav>
+            </div>
+          </article>
+
+          <article class="phone ledger">
+            <div class="screen">
+              <div class="status">
+                <span>20:03</span>
+                <span class="signal"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="pill-dot"></i></span>
+              </div>
+              <div class="topbar">
+                <div>
+                  <p class="eyebrow">明细</p>
+                  <h2 class="headline">时间流水</h2>
+                </div>
+                <span class="label">今天</span>
+              </div>
+              <div class="timeline">
+                <div class="row-item">
+                  <div><b>主工作</b><small>09:30-12:00</small></div>
+                  <em>2.5h</em>
+                </div>
+                <div class="row-item">
+                  <div><b>通勤</b><small>08:20-09:20，19:50-20:50</small></div>
+                  <em>2h</em>
+                </div>
+                <div class="row-item">
+                  <div><b>碎片回复</b><small>午休、晚间消息</small></div>
+                  <em>1h</em>
+                </div>
+                <div class="row-item">
+                  <div><b>应酬 / 团建</b><small>21:00-23:00</small></div>
+                  <em>2h</em>
+                </div>
+                <div class="row-item">
+                  <div><b>健康折损</b><small>熬夜恢复、体检请假</small></div>
+                  <em>1h</em>
+                </div>
+              </div>
+              <div class="quick-grid">
+                <button class="quick"><i></i>补一段</button>
+                <button class="quick"><i></i>拆分</button>
+                <button class="quick"><i></i>标签</button>
+                <button class="quick"><i></i>导出</button>
+              </div>
+              <div class="spacer"></div>
+              <nav class="bottom-nav">
+                <span class="nav-item"><i></i>账本</span>
+                <span class="nav-item active"><i></i>时间</span>
+                <span class="nav-item"><i></i>统计</span>
+                <span class="nav-item"><i></i>我的</span>
+              </nav>
+            </div>
+          </article>
+
+          <article class="phone ledger">
+            <div class="screen">
+              <div class="status">
+                <span>20:03</span>
+                <span class="signal"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="pill-dot"></i></span>
+              </div>
+              <div class="topbar">
+                <div>
+                  <p class="eyebrow">年度</p>
+                  <h2 class="headline">收入与成本</h2>
+                </div>
+                <span class="label">2026</span>
+              </div>
+              <div class="split">
+                <div class="receipt">
+                  <h3>收入</h3>
+                  <div class="receipt-line"><span>税前工资</span><b>192000</b></div>
+                  <div class="receipt-line"><span>补贴津贴</span><b>9600</b></div>
+                  <div class="receipt-line"><span>扣缴支出</span><b>-44400</b></div>
+                </div>
+                <div class="receipt">
+                  <h3>时间</h3>
+                  <div class="receipt-line"><span>工作</span><b>2640h</b></div>
+                  <div class="receipt-line"><span>通勤</span><b>528h</b></div>
+                  <div class="receipt-line"><span>其他</span><b>1056h</b></div>
+                </div>
+              </div>
+              <div class="chart" style="margin-top: 12px">
+                <i class="bar yellow" style="height: 68%"></i>
+                <i class="bar green" style="height: 58%"></i>
+                <i class="bar yellow" style="height: 45%"></i>
+                <i class="bar green" style="height: 60%"></i>
+                <i class="bar" style="height: 51%"></i>
+                <i class="bar yellow" style="height: 40%"></i>
+              </div>
+              <div class="insight">
+                <strong>年度均值 37 元 / 小时</strong>
+                若通勤减少 30%，估算时薪可提升到 42 元 / 小时。
+              </div>
+              <div class="spacer"></div>
+              <nav class="bottom-nav">
+                <span class="nav-item"><i></i>账本</span>
+                <span class="nav-item"><i></i>时间</span>
+                <span class="nav-item active"><i></i>统计</span>
+                <span class="nav-item"><i></i>我的</span>
+              </nav>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="concept">
+        <div class="concept-head">
+          <div class="concept-title">
+            <h2>方案 C：日历复盘</h2>
+            <p>适合想长期追踪工作状态的用户。首页更克制，重点是每日色块、工作时段和年/月视图的趋势对比。</p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">日历热力</span>
+            <span class="tag">趋势分析</span>
+            <span class="tag">长期追踪</span>
+          </div>
+        </div>
+
+        <div class="phone-row">
+          <article class="phone calm">
+            <div class="screen">
+              <div class="status">
+                <span>20:03</span>
+                <span class="signal"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="pill-dot"></i></span>
+              </div>
+              <div class="topbar">
+                <div>
+                  <p class="eyebrow">今日</p>
+                  <h2 class="headline">时间记录</h2>
+                </div>
+                <button class="icon-btn" aria-label="日历"></button>
+              </div>
+              <div class="meter">
+                <span>全成本时薪</span>
+                <strong>34</strong>
+                <span>总时间 16h，到手折算 545 元</span>
+              </div>
+              <div class="timer-ring">
+                <button class="timer-button">
+                  <strong>00:00</strong>
+                  <span>开始工作</span>
+                </button>
+              </div>
+              <div class="quick-grid">
+                <button class="quick"><i></i>工作</button>
+                <button class="quick"><i></i>通勤</button>
+                <button class="quick"><i></i>回复</button>
+                <button class="quick"><i></i>恢复</button>
+              </div>
+              <div class="spacer"></div>
+              <nav class="bottom-nav">
+                <span class="nav-item active"><i></i>记录</span>
+                <span class="nav-item"><i></i>日历</span>
+                <span class="nav-item"><i></i>报表</span>
+                <span class="nav-item"><i></i>设置</span>
+              </nav>
+            </div>
+          </article>
+
+          <article class="phone calm">
+            <div class="screen">
+              <div class="status">
+                <span>20:03</span>
+                <span class="signal"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="pill-dot"></i></span>
+              </div>
+              <div class="topbar">
+                <div>
+                  <p class="eyebrow">2026 年 5 月</p>
+                  <h2 class="headline">月度日历</h2>
+                </div>
+                <span class="label">34 元/h</span>
+              </div>
+              <div class="tabs">
+                <span>时长</span>
+                <span class="active">时薪</span>
+                <span>收入</span>
+              </div>
+              <div class="calendar" aria-label="月度热力日历">
+                <span class="day">一</span><span class="day">二</span><span class="day">三</span><span class="day">四</span><span class="day">五</span><span class="day">六</span><span class="day">日</span>
+                <span class="day hot">1</span><span class="day hot">2</span><span class="day">3</span><span class="day hot">4</span><span class="day warn">5</span><span class="day">6</span><span class="day">7</span>
+                <span class="day hot">8</span><span class="day hot">9</span><span class="day warn">10</span><span class="day hot">11</span><span class="day hot">12</span><span class="day">13</span><span class="day">14</span>
+                <span class="day warn">15</span><span class="day hot">16</span><span class="day hot">17</span><span class="day hot">18</span><span class="day warn">19</span><span class="day">20</span><span class="day">21</span>
+                <span class="day hot">22</span><span class="day hot">23</span><span class="day warn">24</span><span class="day hot">25</span><span class="day hot">26</span><span class="day">27</span><span class="day">28</span>
+              </div>
+              <div class="segment" style="margin-top: 14px">
+                <div class="segment-item green">
+                  <div><b>09:30-19:30</b><br /><small>工作与强制加班</small></div>
+                  <em>10h</em>
+                </div>
+                <div class="segment-item">
+                  <div><b>08:20-09:20</b><br /><small>通勤往返</small></div>
+                  <em>2h</em>
+                </div>
+                <div class="segment-item red">
+                  <div><b>21:00-23:00</b><br /><small>应酬 / 团建</small></div>
+                  <em>2h</em>
+                </div>
+              </div>
+              <div class="spacer"></div>
+              <nav class="bottom-nav">
+                <span class="nav-item"><i></i>记录</span>
+                <span class="nav-item active"><i></i>日历</span>
+                <span class="nav-item"><i></i>报表</span>
+                <span class="nav-item"><i></i>设置</span>
+              </nav>
+            </div>
+          </article>
+
+          <article class="phone calm">
+            <div class="screen">
+              <div class="status">
+                <span>20:03</span>
+                <span class="signal"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="pill-dot"></i></span>
+              </div>
+              <div class="topbar">
+                <div>
+                  <p class="eyebrow">报表</p>
+                  <h2 class="headline">年度趋势</h2>
+                </div>
+                <span class="label">日 / 月 / 年</span>
+              </div>
+              <div class="tabs">
+                <span>日</span>
+                <span>月</span>
+                <span class="active">年</span>
+              </div>
+              <div class="two-col">
+                <div class="metric-card"><span>平均时薪</span><strong>37</strong></div>
+                <div class="metric-card"><span>总付出</span><strong>4224h</strong></div>
+              </div>
+              <div class="chart" style="margin-top: 12px">
+                <i class="bar" style="height: 54%"></i>
+                <i class="bar green" style="height: 62%"></i>
+                <i class="bar yellow" style="height: 44%"></i>
+                <i class="bar" style="height: 58%"></i>
+                <i class="bar green" style="height: 70%"></i>
+                <i class="bar" style="height: 64%"></i>
+                <i class="bar yellow" style="height: 42%"></i>
+                <i class="bar green" style="height: 73%"></i>
+              </div>
+              <div class="timeline" style="margin-top: 12px">
+                <div class="row-item">
+                  <div><b>最佳月份</b><small>3 月，时薪 46 元 / 小时</small></div>
+                  <em>+24%</em>
+                </div>
+                <div class="row-item">
+                  <div><b>时间黑洞</b><small>通勤 528h，待命 264h</small></div>
+                  <em>792h</em>
+                </div>
+                <div class="row-item">
+                  <div><b>低效风险</b><small>低于 30 元 / 小时共 39 天</small></div>
+                  <em>39</em>
+                </div>
+              </div>
+              <div class="spacer"></div>
+              <nav class="bottom-nav">
+                <span class="nav-item"><i></i>记录</span>
+                <span class="nav-item"><i></i>日历</span>
+                <span class="nav-item active"><i></i>报表</span>
+                <span class="nav-item"><i></i>设置</span>
+              </nav>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
